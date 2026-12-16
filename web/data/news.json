@@ -1,0 +1,638 @@
+{
+ "app": "Israel News Brief",
+ "generatedAt": "2026-12-16T05:30:00.000Z",
+ "refreshMinutes": 60,
+ "showMax": 15,
+ "mode": "fixtures",
+ "weights": {
+  "importance": 0.3,
+  "impact": 0.25,
+  "severity": 0.2,
+  "reliability": 0.15,
+  "recency": 0.1
+ },
+ "stats": {
+  "fetched": 53,
+  "duplicates": 0,
+  "old": 2,
+  "undated": 0,
+  "excluded": {
+   "analysis": 2,
+   "opinion": 6
+  },
+  "outOfScope": 13,
+  "candidates": 43,
+  "clusters": 38,
+  "stories": 27,
+  "shown": 11,
+  "pushSent": 0
+ },
+ "sources": [
+  {
+   "id": "ynet",
+   "name": "ynet",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": true,
+   "feeds": 1,
+   "items": 17,
+   "error": null
+  },
+  {
+   "id": "n12",
+   "name": "N12",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": true,
+   "feeds": 1,
+   "items": 11,
+   "error": null
+  },
+  {
+   "id": "haaretz",
+   "name": "הארץ",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": true,
+   "feeds": 1,
+   "items": 5,
+   "error": null
+  },
+  {
+   "id": "israelhayom",
+   "name": "ישראל היום",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  },
+  {
+   "id": "walla",
+   "name": "וואלה",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": true,
+   "feeds": 1,
+   "items": 7,
+   "error": null
+  },
+  {
+   "id": "maariv",
+   "name": "מעריב",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": true,
+   "feeds": 1,
+   "items": 7,
+   "error": null
+  },
+  {
+   "id": "globes",
+   "name": "גלובס",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  },
+  {
+   "id": "themarker",
+   "name": "TheMarker",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  },
+  {
+   "id": "srugim",
+   "name": "סרוגים",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  },
+  {
+   "id": "davar",
+   "name": "דבר",
+   "lang": "he",
+   "international": false,
+   "official": false,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  },
+  {
+   "id": "jpost",
+   "name": "The Jerusalem Post",
+   "lang": "en",
+   "international": false,
+   "official": false,
+   "ok": true,
+   "feeds": 1,
+   "items": 6,
+   "error": null
+  },
+  {
+   "id": "bbc",
+   "name": "BBC News",
+   "lang": "en",
+   "international": true,
+   "official": false,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  },
+  {
+   "id": "moh",
+   "name": "משרד הבריאות",
+   "lang": "he",
+   "international": false,
+   "official": true,
+   "ok": false,
+   "feeds": 1,
+   "items": 0,
+   "error": "no fixture"
+  }
+ ],
+ "notConnected": [
+  {
+   "id": "kan",
+   "name": "כאן חדשות",
+   "reason": "אין פיד RSS ציבורי. הדרך היחידה היא גירוד האתר, וזה לא מותר."
+  },
+  {
+   "id": "calcalist",
+   "name": "כלכליסט",
+   "reason": "פידי ה-RSS של כלכליסט הפסיקו להתעדכן בתחילת 2026."
+  },
+  {
+   "id": "reuters",
+   "name": "Reuters",
+   "reason": "אין פיד RSS רשמי ציבורי. גישה דורשת חוזה מסחרי. במקומו: BBC News."
+  },
+  {
+   "id": "ap",
+   "name": "AP",
+   "reason": "אין פיד RSS רשמי ציבורי. גישה דורשת חוזה מסחרי. במקומו: BBC News."
+  }
+ ],
+ "stories": [
+  {
+   "id": "c605f066f",
+   "version": "605f066f",
+   "category": "security",
+   "categoryLabel": "ביטחון",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "המכתב של ארגוני מילואים לרמטכ\"ל זמיר",
+   "headlineSource": "N12",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-16T05:00:00.000Z",
+   "updatedAt": "2026-12-16T05:00:00.000Z",
+   "sources": [
+    {
+     "source": "n12",
+     "name": "N12",
+     "url": "https://www.mako.co.il/news-military/2026_q4/Article-512ae5bf70c72a1034.htm",
+     "publishedAt": "2026-12-16T05:00:00.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.21,
+    "impact": 0.512,
+    "severity": 0.6,
+    "reliability": 0.4,
+    "recency": 0.944,
+    "total": 0.4655,
+    "final": 0.4655
+   },
+   "ageHours": 0.5,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "cc1419549",
+   "version": "efc9f4d9",
+   "category": "security",
+   "categoryLabel": "ביטחון",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "החלפת המזכירים הצבאיים בלשכות איזנקוט וליברמן - והבהרת הרמטכ\"ל",
+   "headlineSource": "N12",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 3,
+   "differences": [],
+   "publishedAt": "2026-12-15T15:32:00.000Z",
+   "updatedAt": "2026-12-15T20:13:53.000Z",
+   "sources": [
+    {
+     "source": "n12",
+     "name": "N12",
+     "url": "https://www.mako.co.il/news-military/2026_q4/Article-3e2ae31a04a72a1033.htm",
+     "publishedAt": "2026-12-15T15:32:00.000Z",
+     "international": false
+    },
+    {
+     "source": "maariv",
+     "name": "מעריב",
+     "url": "https://www.maariv.co.il/news/military/article-1399048",
+     "publishedAt": "2026-12-15T15:32:06.000Z",
+     "international": false
+    },
+    {
+     "source": "ynet",
+     "name": "ynet",
+     "url": "https://www.ynet.co.il/news/article/bkgmwzkb7x",
+     "publishedAt": "2026-12-15T20:13:53.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.82,
+    "impact": 0.15,
+    "severity": 0.15,
+    "reliability": 0.573,
+    "recency": 0.343,
+    "total": 0.4338,
+    "final": 0.4338
+   },
+   "ageHours": 9.27,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "ccfcf1d02",
+   "version": "cfcf1d02",
+   "category": "politics",
+   "categoryLabel": "ממשלה ופוליטיקה",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "ארנונה, תחבורה ציבורית ואכיפה: המדינה מבקשת ארכה בבג\"ץ",
+   "headlineSource": "מעריב",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T17:28:43.000Z",
+   "updatedAt": "2026-12-15T17:28:43.000Z",
+   "sources": [
+    {
+     "source": "maariv",
+     "name": "מעריב",
+     "url": "https://www.maariv.co.il/news/law/article-1399089",
+     "publishedAt": "2026-12-15T17:28:43.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.41,
+    "impact": 0.704,
+    "severity": 0.15,
+    "reliability": 0.5,
+    "recency": 0.249,
+    "total": 0.429,
+    "final": 0.429
+   },
+   "ageHours": 12.02,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "c12f47b17",
+   "version": "12f47b17",
+   "category": "economy",
+   "categoryLabel": "כלכלה",
+   "subtopic": "pension_welfare",
+   "subtopicLabel": "פנסיה וביטוח לאומי",
+   "headline": "שלושה מיליון ישראלים חיים בעוני, יותר ממיליון מהם ילדים",
+   "headlineSource": "וואלה",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T03:59:08.000Z",
+   "updatedAt": "2026-12-15T03:59:08.000Z",
+   "sources": [
+    {
+     "source": "walla",
+     "name": "וואלה",
+     "url": "https://www.walla.co.il/news/israel/383966042",
+     "publishedAt": "2026-12-15T03:59:08.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.21,
+    "impact": 0.651,
+    "severity": 0.5,
+    "reliability": 0.5,
+    "recency": 0.052,
+    "total": 0.4059,
+    "final": 0.4059
+   },
+   "ageHours": 25.51,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "cbf95e575",
+   "version": "bf95e575",
+   "category": "politics",
+   "categoryLabel": "ממשלה ופוליטיקה",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "הכנסת אישרה סופית את ביטול החוק להחלשת היועמ\"ש",
+   "headlineSource": "וואלה",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T03:30:02.000Z",
+   "updatedAt": "2026-12-15T03:30:02.000Z",
+   "sources": [
+    {
+     "source": "walla",
+     "name": "וואלה",
+     "url": "https://www.walla.co.il/news/israel/383966047",
+     "publishedAt": "2026-12-15T03:30:02.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.61,
+    "impact": 0.15,
+    "severity": 0.45,
+    "reliability": 0.5,
+    "recency": 0.05,
+    "total": 0.3905,
+    "final": 0.3905
+   },
+   "ageHours": 26,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "ce9d8eed9",
+   "version": "e9d8eed9",
+   "category": "security",
+   "categoryLabel": "ביטחון",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "היעד המבוצר שהותקף בעומק לבנון",
+   "headlineSource": "ynet",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T17:41:22.000Z",
+   "updatedAt": "2026-12-15T17:41:22.000Z",
+   "sources": [
+    {
+     "source": "ynet",
+     "name": "ynet",
+     "url": "https://www.ynet.co.il/news/article/bksofyybxg",
+     "publishedAt": "2026-12-15T17:41:22.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.35,
+    "impact": 0.15,
+    "severity": 0.72,
+    "reliability": 0.5,
+    "recency": 0.256,
+    "total": 0.3871,
+    "final": 0.3871
+   },
+   "ageHours": 11.81,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "cd030b1f8",
+   "version": "337968c8",
+   "category": "security",
+   "categoryLabel": "ביטחון",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "רונן בר: נתניהו קיבל התרעות לפני הטבח וידע שהכסף הקטארי מגיע לחמאס",
+   "headlineSource": "וואלה",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 2,
+   "differences": [],
+   "publishedAt": "2026-12-14T18:19:00.000Z",
+   "updatedAt": "2026-12-14T19:33:23.000Z",
+   "sources": [
+    {
+     "source": "n12",
+     "name": "N12",
+     "url": "https://www.mako.co.il/news-military/2026_q4/Article-8fc4a6863b572a1034.htm",
+     "publishedAt": "2026-12-14T18:19:00.000Z",
+     "international": false
+    },
+    {
+     "source": "walla",
+     "name": "וואלה",
+     "url": "https://www.walla.co.il/news/israel/383966014",
+     "publishedAt": "2026-12-14T19:33:23.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.33,
+    "impact": 0.15,
+    "severity": 0.75,
+    "reliability": 0.62,
+    "recency": 0.02,
+    "total": 0.3815,
+    "final": 0.3815
+   },
+   "ageHours": 33.94,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "c8536455d",
+   "version": "8536455d",
+   "category": "security",
+   "categoryLabel": "ביטחון",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "הקבינט כונס לראשונה: עסק בכל הזירות, השרים קיבלו סקירות עומק על איראן",
+   "headlineSource": "ynet",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T18:15:28.000Z",
+   "updatedAt": "2026-12-15T18:15:28.000Z",
+   "sources": [
+    {
+     "source": "ynet",
+     "name": "ynet",
+     "url": "https://www.ynet.co.il/news/article/bkuzmwy11mx",
+     "publishedAt": "2026-12-15T18:15:28.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.61,
+    "impact": 0.15,
+    "severity": 0.15,
+    "reliability": 0.5,
+    "recency": 0.273,
+    "total": 0.3528,
+    "final": 0.3528
+   },
+   "ageHours": 11.24,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "c7afcdf94",
+   "version": "7afcdf94",
+   "category": "politics",
+   "categoryLabel": "ממשלה ופוליטיקה",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "מחאה נגד הממשלה הפכה לתקיפות נגד ערבים",
+   "headlineSource": "ynet",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T23:09:02.000Z",
+   "updatedAt": "2026-12-15T23:09:02.000Z",
+   "sources": [
+    {
+     "source": "ynet",
+     "name": "ynet",
+     "url": "https://www.ynet.co.il/news/article/syjs9fk117g",
+     "publishedAt": "2026-12-15T23:09:02.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.21,
+    "impact": 0.15,
+    "severity": 0.5,
+    "reliability": 0.5,
+    "recency": 0.48,
+    "total": 0.3235,
+    "final": 0.3235
+   },
+   "ageHours": 6.35,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "cc90a87c2",
+   "version": "c90a87c2",
+   "category": "politics",
+   "categoryLabel": "ממשלה ופוליטיקה",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "Right-wing protesters target Arab citizens as Jerusalem anti-government rally turns violent",
+   "headlineSource": "The Jerusalem Post",
+   "lang": "en",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-16T01:13:47.000Z",
+   "updatedAt": "2026-12-16T01:13:47.000Z",
+   "sources": [
+    {
+     "source": "jpost",
+     "name": "The Jerusalem Post",
+     "url": "https://www.jpost.com/israel-news/article-918347",
+     "publishedAt": "2026-12-16T01:13:47.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.35,
+    "impact": 0.15,
+    "severity": 0.5,
+    "reliability": 0.5,
+    "recency": 0.611,
+    "total": 0.3786,
+    "final": 0.3218
+   },
+   "ageHours": 4.27,
+   "status": "new",
+   "flash": false
+  },
+  {
+   "id": "c7742ec2b",
+   "version": "7742ec2b",
+   "category": "religion_state",
+   "categoryLabel": "דת ומדינה",
+   "subtopic": null,
+   "subtopicLabel": null,
+   "headline": "האזהרה בצה\"ל מהפסקת המעצרים - ובקשת הממשלה להארכת בחינת ההטבות למשתמטים",
+   "headlineSource": "N12",
+   "lang": "he",
+   "label": "fact",
+   "labelText": "דיווח עובדתי",
+   "sourceCount": 1,
+   "differences": [],
+   "publishedAt": "2026-12-15T08:48:00.000Z",
+   "updatedAt": "2026-12-15T08:48:00.000Z",
+   "sources": [
+    {
+     "source": "n12",
+     "name": "N12",
+     "url": "https://www.mako.co.il/news-military/2026_q4/Article-1bd6a6863b572a1034.htm",
+     "publishedAt": "2026-12-15T08:48:00.000Z",
+     "international": false
+    }
+   ],
+   "scores": {
+    "importance": 0.35,
+    "impact": 0.15,
+    "severity": 0.45,
+    "reliability": 0.5,
+    "recency": 0.092,
+    "total": 0.3167,
+    "final": 0.3167
+   },
+   "ageHours": 20.7,
+   "status": "new",
+   "flash": false
+  }
+ ]
+}
