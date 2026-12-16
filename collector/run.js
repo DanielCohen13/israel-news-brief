@@ -15,11 +15,12 @@ import path from 'node:path';
 import { SOURCES, NOT_CONNECTED } from './sources.js';
 import { fetchFeed, decodeBody } from './fetch.js';
 import { parseFeed } from './rss.js';
-import { exclusionReason, itemKind, categorize } from './classify.js';
+import { exclusionReason, itemKind, categorize, aboutIsrael } from './classify.js';
 import { prepareItems, clusterItems } from './cluster.js';
 import { analyze, materialChange, selectTop, isFlash, isPushWorthy, WEIGHTS } from './rank.js';
 import { canonicalUrl, hashString } from './text.js';
 import { aiSummaries } from './ai.js';
+import { unclearLine } from './summarize.js';
 import { sendPushes } from './push.js';
 
 const ITEM_MAX_AGE_H = 36;
@@ -163,14 +164,18 @@ export async function run(opts, env = process.env, log = console.log) {
     let final = s.scores.total;
     // Already shown and nothing material changed for a while: make room for new stories.
     if (prev && ch.status === 'seen' && now - Date.parse(prev.changedAt || prev.firstShown) > SEEN_PENALTY_AFTER_H * 3.6e6) final *= SEEN_PENALTY;
-    // English-only stories (no Hebrew outlet) are kept but ranked a little lower.
-    if (s.lang !== 'he') final *= 0.85;
+    // English-only stories (no Hebrew outlet) would show an untranslated line, so they are left out.
+    if (!/[א-ת]/.test(s.headline)) continue;
+    // News about Israel only.
+    if (!aboutIsrael(s.sources.map((x) => `${x.title} ${x.description || ''}`).join(' \n '))) continue;
+    // A line that does not say who did what (only a quote, or a few words) is left out.
+    if (unclearLine(s.headline)) continue;
     s.scores.final = +final.toFixed(4);
     s.flash = isFlash(s);
     stories.push(s);
   }
 
-  // The phone shows only what you have not seen yet (up to 15), so the collector publishes a wider
+  // The phone shows only what you have not seen yet (up to 5), so the collector publishes a wider
   // ranked pool: a story you already read never takes the place of a new one.
   const top = selectTop(stories, { max: POOL_MAX, perCategory: POOL_PER_CATEGORY });
 
@@ -215,7 +220,7 @@ export async function run(opts, env = process.env, log = console.log) {
     app: 'Israel News Brief',
     generatedAt: new Date(now).toISOString(),
     refreshMinutes: 60,
-    showMax: 15,
+    showMax: 5,
     mode: opts.fixtures ? 'fixtures' : 'live',
     weights: WEIGHTS,
     stats: { ...stats, candidates: kept.length, clusters: clusters.length, stories: stories.length, shown: top.length, pushSent: push.sent || 0 },

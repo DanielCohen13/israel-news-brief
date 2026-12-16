@@ -2,7 +2,7 @@
 // the default summary is made of whole sentences taken from the outlets' own standfirsts,
 // each attributed to its outlet. The optional AI rewrite (ai.js) is checked against the same text.
 import { splitSentences, cleanSpaces, normalizeText, hebrewKey } from './text.js';
-import { HEADLINE_NOISE, SENSATIONAL, LOADED_WORDS } from './lexicon.js';
+import { HEADLINE_NOISE, SENSATIONAL, LOADED_WORDS, READER_ADDRESS, FRAMING_LEADS } from './lexicon.js';
 import { prep, claimSignals } from './classify.js';
 
 export function sensationalScore(title) {
@@ -47,7 +47,14 @@ export function dryHeadline(title) {
   if (colon > 0) {
     const lead = t.slice(0, colon);
     const rest = t.slice(colon + 1).trim();
-    if ((QUOTE_RE.test(lead) || loadedCount(lead)) && rest.split(/\s+/).length >= 3) t = rest;
+    if (rest.split(/\s+/).length >= 3) {
+      if (QUOTE_RE.test(lead)) t = rest;
+      else if (loadedCount(lead)) {
+        // keep what the label says besides the colour ("כאוס בירושלים:" -> "בירושלים:")
+        const left = cleanSpaces(normalizeText(lead).replace(LOADED_RE, '$1')).replace(/^[,\-–\s]+|[,\-–\s]+$/g, '');
+        t = left && (left.split(/\s+/).length >= 2 || /^[בל]/.test(left)) ? `${left}: ${rest}` : rest;
+      }
+    }
   }
   t = normalizeText(t);
   for (const [re, to] of SOFTEN) t = t.replace(re, to);
@@ -57,21 +64,113 @@ export function dryHeadline(title) {
   return t;
 }
 
-function headlineCost(title) {
-  const d = dryHeadline(title);
-  const words = d.split(/\s+/).filter(Boolean).length;
-  let c = sensationalScore(title) * 0.5 + loadedCount(d) * 3;
-  if (words < 4) c += 3;
-  if (/\?\s*$/.test(d)) c += 2;
-  c += Math.abs(d.length - 60) / 40;
+const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const READER_RE = new RegExp(`(^|[\\s,:;(\\-–])(?:[הוש]|כש)?(?:${READER_ADDRESS.map(esc).join('|')})(?=$|[\\s,.:;)\\-–?])`, 'i');
+const FRAMING_RE = new RegExp(`^(?:${FRAMING_LEADS.map(esc).join('|')})(?=\\s|$)`);
+const VAGUE_START_RE = /^(?:הוא|היא|הם|הן|זה|זו|זאת|כך|גם|אלא|בנוסף|עם זאת|מנגד|לדבריו|לדבריה|לדבריהם|לצד|ובהם|ביניהם|מה ש|כדי ל|מאחורי|אחד|אחת|שמונת|שני|שתי|שלושת)(?=\s)/;
+
+export function readerAddress(text) {
+  return READER_RE.test(normalizeText(text));
+}
+
+// Drops tail segments ("... - ואלה חדשות רעות לכיס שלנו", "... | כך תדעו אם אתם זכאים") that speak to the reader
+// or only add colour, and a framing lead-in before a colon ("בזמן מלחמה: ...").
+function trimTeasers(t) {
+  const segs = t.split(/\s+[-–|]\s+/);
+  while (segs.length > 1) {
+    const last = segs[segs.length - 1];
+    if (readerAddress(last) || loadedCount(last) || /^ו?(?:אלה|זה|זו|הנה)\s/.test(last) || /\?\s*$/.test(last)) segs.pop();
+    else break;
+  }
+  t = segs.join(' - ');
+  const colon = t.search(/:\s/);
+  if (colon > 0) {
+    const lead = t.slice(0, colon).trim();
+    const rest = t.slice(colon + 1).trim();
+    if (rest.split(/\s+/).length >= 4 && (FRAMING_RE.test(lead) || readerAddress(lead) || /\?\s*$/.test(lead))) t = rest;
+  }
+  return t;
+}
+
+// One plain line from a title or a standfirst sentence: no colour and no trailing full stop.
+export function dryLine(text) {
+  let t = dryHeadline(trimTeasers(cleanHeadline(text)));
+  t = trimTeasers(t);
+  // quote marks stay: they show the words are someone's, not ours
+  const lead = t.match(/^([^,]{3,45}),\s+(.*)$/);
+  if (lead && FRAMING_RE.test(lead[1]) && lead[2].split(/\s+/).length >= 4) t = lead[2]; // "בעקבות הקמת הממשלה, ..." -> what happened
+  t = t.replace(/\s*(?:…|\.\.\.)\s*$/, '').replace(/[.。]\s*$/, '');
+  return cleanSpaces(t).replace(/^[|:,\-–\s]+|[|:,\-–\s]+$/g, '');
+}
+
+// Shortens a long sentence at a clause boundary, keeping the part that says who did what.
+function clip(t, max = 125) {
+  if (t.length <= max) return t;
+  const cuts = [...t.matchAll(/,\s|\s[-–]\s|;\s|\sוכן\s|\sאך\s|\sאולם\s/g)].map((m) => m.index).filter((i) => i >= 35 && i <= max);
+  if (cuts.length) return t.slice(0, cuts[cuts.length - 1]).trim();
+  return t;
+}
+
+function significantKeys(text) {
+  return new Set(normalizeText(text).split(/[^א-תa-z0-9"']+/i).filter((w) => w.length >= 3).map((w) => hebrewKey(w)));
+}
+
+// Lower is better. A plain sentence that names who did what wins over a teaser headline.
+export function lineCost(raw, line, { fromStandfirst = false, title = '' } = {}) {
+  const words = line.split(/\s+/).filter(Boolean).length;
+  let c = 0;
+  c += loadedCount(raw) * 0.5 + loadedCount(line) * 4;
+  if (readerAddress(raw)) c += 4;
+  const quoted = (raw.match(/["“”„״][^"“”„״]{6,}["“”„״]/g) || []).join('').length;
+  if (quoted / Math.max(1, raw.length) > 0.7) c += 6; // the whole line is a quote: says nothing about who said it
+  else if (quoted) c += 1.5;
+  if (/\?/.test(raw)) c += 3;
+  if (VAGUE_START_RE.test(line)) c += 4;
+  if (words < 5) c += 4;
+  if (line.length > 140) c += 3;
+  c += Math.abs(line.length - 80) / 40;
+  if (/[:]/.test(line)) c += 0.7;
+  if (fromStandfirst) {
+    c -= 0.8; // standfirsts usually state the event plainly
+    const tk = significantKeys(title);
+    const overlap = [...significantKeys(line)].filter((k) => tk.has(k)).length;
+    if (overlap === 0) c += 3; // a continuation sentence that makes no sense on its own
+    else if (overlap === 1) c += 2; // shares one word with the headlines: may miss the main event
+    if (/^[^א-תa-z]*[א-ת]+\s(?:ה)?(?:הוסיף|הוסיפה|ציין|ציינה|הסביר|הסבירה)/.test(line)) c += 2;
+  } else {
+    c += sensationalScore(raw) * 0.5;
+  }
   return c;
+}
+
+// A line that cannot stand alone: only a quote, or too short to say who did what.
+export function unclearLine(text) {
+  const t = cleanSpaces(text || '');
+  return /^["״“”„][^"״“”„]+["״“”„]$/.test(t) || t.split(/\s+/).length < 4;
 }
 
 export function pickHeadline(members) {
   const cands = members.filter((m) => m.kind !== 'analysis');
   const pool = cands.length ? cands : members;
-  const best = [...pool].sort((a, b) => headlineCost(a.title) - headlineCost(b.title))[0];
-  return { text: dryHeadline(best.title), from: best };
+  const options = [];
+  const allTitles = members.map((m) => m.title).join(' ');
+  for (const m of pool) {
+    const tLine = clip(dryLine(m.title));
+    options.push({ from: m, raw: m.title, text: tLine, cost: lineCost(m.title, tLine) });
+    const first = usableSentences(m.description)[0];
+    if (first) {
+      const dLine = clip(dryLine(first));
+      if (dLine.length >= 20) {
+        let cost = lineCost(first, dLine, { fromStandfirst: true, title: allTitles });
+        if (/(…|\.\.\.)\s*$/.test(cleanSpaces(m.description || '')) && usableSentences(m.description).length === 1) cost += 1.5;
+        options.push({ from: m, raw: first, text: dLine, cost });
+      }
+    }
+  }
+  for (const o of options) if (o.from.lang && o.from.lang !== 'he') o.cost += 8; // Hebrew wording first
+  options.sort((a, b) => a.cost - b.cost);
+  const best = options[0];
+  return { text: best.text, from: best.from };
 }
 
 function usableSentences(desc) {

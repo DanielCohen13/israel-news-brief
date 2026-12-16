@@ -1,5 +1,5 @@
 // Service worker: app shell from cache (fast start, works offline), news network-first with cached fallback.
-const VERSION = 'inb-v2';
+const VERSION = 'inb-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'theme.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png'];
 

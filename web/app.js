@@ -77,7 +77,7 @@ async function load({ manual = false } = {}) {
       // A manual refresh moves on: what you already saw on screen drops off the list.
       state.sessionSeen.clear();
       const fresh = data.stories.filter(isNewForMe).length;
-      toast(fresh ? `${Math.min(fresh, data.showMax || 15)} ידיעות חדשות` : 'אין ידיעות חדשות מאז הבדיקה הקודמת');
+      toast(fresh ? `${Math.min(fresh, data.showMax || 5)} ידיעות חדשות` : 'אין ידיעות חדשות מאז הבדיקה הקודמת');
     }
   } catch (e) {
     if (!state.data) {
@@ -186,8 +186,8 @@ function render() {
     list.replaceChildren(...Array.from({ length: 4 }, () => el('div', { class: 'skeleton' })));
     return;
   }
-  const max = d.showMax || 15;
-  // Only what happened since you last looked, best first, up to 15.
+  const max = d.showMax || 5;
+  // Only what happened since you last looked, best first, up to 5.
   let stories = d.stories.filter(isNewForMe).sort((a, b) => b.scores.final - a.scores.final).slice(0, max);
   state.visible = stories;
   if (state.cat !== 'all') stories = stories.filter((s) => s.category === state.cat);
@@ -270,7 +270,7 @@ async function openSheet() {
     ...section('תדירות עדכון',
       el('p', { text: 'שירות מתוזמן בענן (GitHub Actions) בודק את כל המקורות פעם בשעה, גם כשהטלפון סגור. בפועל ההרצה יכולה להתעכב בכמה דקות בשעות עומס. כפתור הרענון טוען מיד את הגרסה האחרונה שנאספה.' })),
     ...section('איך נבחרות הידיעות',
-      el('p', { text: 'כתבות על אותו אירוע מאוחדות לידיעה אחת. כל ידיעה מקבלת ציון לפי חמישה רכיבים, ומוצגות עד 15 הידיעות עם הציון הגבוה מבין אלה שעוד לא ראית:' }),
+      el('p', { text: 'כתבות על אותו אירוע מאוחדות לידיעה אחת. כל ידיעה מקבלת ציון לפי חמישה רכיבים, ומוצגות עד 5 הידיעות עם הציון הגבוה מבין אלה שעוד לא ראית:' }),
       el('div', { class: 'weights' }, Object.entries(w).flatMap(([k, v]) => [
         el('span', { text: wl[k] }), el('div', { class: 'bar' }, (() => { const i = el('i'); i.style.width = `${Math.round(v * 100 / 0.3)}%`; return i; })()), el('span', { text: `${Math.round(v * 100)}%` })])),
       ul([
@@ -302,10 +302,9 @@ async function openSheet() {
       ])),
     ...section('מגבלות המערכת',
       ul([
-        'כאן חדשות וכלכליסט לא מחוברים: אין להם פיד RSS זמין, ואיסוף מהאתר שלא דרכו אינו מורשה. Reuters ו-AP דורשים חוזה בתשלום, ולכן משמש BBC News לחדשות עולם.',
+        'כאן חדשות וכלכליסט לא מחוברים: אין להם פיד RSS זמין, ואיסוף מהאתר שלא דרכו אינו מורשה. Reuters ו-AP דורשים חוזה בתשלום. האפליקציה מציגה רק ידיעות על ישראל.',
         'הסיווג והתוויות מבוססים על כללים שקופים, לא על הבנת טקסט מלאה. לפעמים ניתוח יעבור כדיווח, או ששתי כתבות על אותו אירוע לא יאוחדו.',
-        'כתבות באנגלית (ג\'רוזלם פוסט, BBC) לא מתאחדות עם כתבות בעברית על אותו אירוע.',
-        'בלי AI, השורה היא כותרת של אחד המקורות אחרי ניקוי מילים טעונות, ולא תמיד משפט שלם. עם AI (בתשלום) כל שורה מנוסחת מחדש כמשפט יבש אחד.',
+        'כל שורה היא משפט הפתיחה של אחת הכתבות, או הכותרת שלה כשאין משפט פתיחה, אחרי ניקוי מילים טעונות. לכן לא כל שורה היא משפט מלא של מי עשה מה.',
       ])),
   );
   const dlg = $('#sheet');

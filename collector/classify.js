@@ -2,7 +2,7 @@
 // marketing), which of the five categories it belongs to, and whether it reads as an unverified claim.
 import { normalizeText } from './text.js';
 import {
-  CATEGORIES, ECONOMY_SUBTOPICS, CLAIM_MARKERS, ANALYSIS_MARKERS,
+  CATEGORIES, ECONOMY_SUBTOPICS, CLAIM_MARKERS, ANALYSIS_MARKERS, ISRAEL_MARKERS, FOREIGN_MARKERS,
 } from './lexicon.js';
 
 const HEB_PREFIX = '(?:[ובהלמשכ]{0,3})';
@@ -144,3 +144,12 @@ export function categorize(item) {
     hits: hits[best],
   };
 }
+
+// News about Israel only: a story that names a place or leader abroad and nothing Israeli is left out.
+// A story with neither (most local news) stays.
+export function aboutIsrael(text) {
+  const t = prep(text);
+  if (scoreTerms(t, ISRAEL_MARKERS).score > 0) return true;
+  return scoreTerms(t, FOREIGN_MARKERS).score === 0;
+}
+
